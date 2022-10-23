@@ -8,6 +8,9 @@ Class {
 AWSEC2CredentialsProvider class >> getCredentials [
 	| json |
 	json := AWSEC2Service new getCredentials.
+	
+	json isEmptyOrNil ifTrue: [ ^nil ].
+	
 	^ (AWSCredentials fromJsonString: json)
 		provider: self;
 		yourself

@@ -39,7 +39,7 @@ BaselineOfAWSToolbox >> baseline: spec [
 				package: 'AWS-SimpleQueueService-Tests' with: [ spec requires: #( 'AWS-SimpleQueueService' ) ].
 
 			spec 
-				group: 'Core' with: #( 'AWS-Lambda-Runtime' 'AWS-SimpleStorageService' 'AWS-SimpleQueueService' );
-				group: 'Tests' with: #( 'AWS-Lambda-Runtime-Tests' 'AWS-CloudWatch-Logs-Tests' 'AWS-SimpleStorageService-Tests' 'AWS-SimpleQueueService-Tests' );
+				group: 'Core' with: #( 'AWS-Lambda-Runtime' 'AWS-SimpleStorageService' 'AWS-SimpleQueueService''AWS-EC2InstanceMetadata' 'AWS-SecurityTokenService' );
+				group: 'Tests' with: #( 'AWS-Lambda-Runtime-Tests' 'AWS-CloudWatch-Logs-Tests' 'AWS-SimpleStorageService-Tests' 'AWS-SimpleQueueService-Tests' 'AWS-SecurityTokenService-Test');
 				group: 'default' with: #( 'Core' 'Tests' ) ] 
 ]

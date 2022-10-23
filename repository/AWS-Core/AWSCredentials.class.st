@@ -45,6 +45,18 @@ AWSCredentials class >> fromJsonString: aString [
 	^ self fromJsonStream: aString readStream
 ]
 
+{ #category : #'instance creation' }
+AWSCredentials class >> fromXmlElement: aXmlElement [
+
+	^ self new
+		  setAccessKeyId: (aXmlElement contentStringAt: 'AccessKeyId')
+		  secretKey: (aXmlElement contentStringAt: 'SecretAccessKey')
+		  sessionToken: (aXmlElement contentStringAt: 'SessionToken')
+		  expirationTime:
+		  (DateAndTime fromString:
+			   (aXmlElement contentStringAt: 'Expiration'))
+]
+
 { #category : #accessing }
 AWSCredentials class >> neoJsonMapping: mapper [
 	mapper

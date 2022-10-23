@@ -1,7 +1,7 @@
 Class {
 	#name : #AWSXmlObject,
 	#superclass : #Object,
-	#category : #'AWS-SimpleStorageService'
+	#category : #'AWS-Core'
 }
 
 { #category : #'instance creation' }
