@@ -1,11 +1,11 @@
 Class {
-	#name : #AwsSTSAssumeRoleRequestTest,
+	#name : #AWSSTSAssumeRoleRequestTest,
 	#superclass : #TestCase,
 	#category : #'AWS-SecurityTokenService-Tests'
 }
 
 { #category : #tests }
-AwsSTSAssumeRoleRequestTest >> testAsHttpRequest [
+AWSSTSAssumeRoleRequestTest >> testAsHttpRequest [
 
 	| httpRequest |
 	httpRequest := AWSSTSAssumeRoleRequest new

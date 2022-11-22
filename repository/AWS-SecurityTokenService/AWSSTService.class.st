@@ -28,7 +28,7 @@ AWSSTService >> assumeRole: anAWSSTSAssumeRoleRequest [
 	
 	httpResponse isSuccess ifFalse: [ ^self handleErrorResponse: httpResponse ].
 	
-	^AWSSTSAssumeRoleResponse new fromXmlString: httpResponse contentsString 
+	^AWSSTSAssumeRoleResponse fromXmlString: httpResponse contents 
 ]
 
 { #category : #internal }

@@ -10,6 +10,11 @@ Class {
 	#category : #'AWS-SecurityTokenService-IdentityProvider'
 }
 
+{ #category : #accessing }
+AWSSTSProfileCredentialsServiceLoader class >> instance [
+	^Instance ifNil: [ Instance := self new ]
+]
+
 { #category : #api }
 AWSSTSProfileCredentialsServiceLoader >> getCredentials [
 

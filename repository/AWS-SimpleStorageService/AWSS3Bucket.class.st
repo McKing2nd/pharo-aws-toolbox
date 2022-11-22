@@ -19,9 +19,9 @@ AWSS3Bucket class >> newWithCredentials: aCredentials region: aRegion bucket: bu
 ]
 
 { #category : #'instance creation' }
-AWSS3Bucket class >> newWithCredentials: aCredentials region: aRegion host: hostname [
+AWSS3Bucket class >> newWithCredentials: aCredentials region: aRegion endpoint: anEndpoint [
 
-	^ self basicNew initWithCredentials: aCredentials region: aRegion host: hostname
+	^ self basicNew initWithCredentials: aCredentials region: aRegion endpoint: anEndpoint
 ]
 
 { #category : #operations }
@@ -69,10 +69,10 @@ AWSS3Bucket >> initWithCredentials: aCredentials region: aRegion bucket: bucketN
 ]
 
 { #category : #initialization }
-AWSS3Bucket >> initWithCredentials: aCredentials region: aRegion endpoint: hostname [
+AWSS3Bucket >> initWithCredentials: aCredentials region: aRegion endpoint: anEndpoint [
 
 	self initWithCredentials: aCredentials region: aRegion.
-	endpoint := hostname
+	endpoint := anEndpoint
 ]
 
 { #category : #operations }

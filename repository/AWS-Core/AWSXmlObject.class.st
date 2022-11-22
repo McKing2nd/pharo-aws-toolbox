@@ -14,6 +14,6 @@ AWSXmlObject class >> fromXmlString: aString [
 
 	| xmlDoc |
 	
-	xmlDoc := XMLDOMParser parse: aString.
+	xmlDoc := self xmlParser parse: aString.
 	^ self fromXmlElement: xmlDoc root
 ]
