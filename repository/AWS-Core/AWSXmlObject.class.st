@@ -17,3 +17,9 @@ AWSXmlObject class >> fromXmlString: aString [
 	xmlDoc := self xmlParser parse: aString.
 	^ self fromXmlElement: xmlDoc root
 ]
+
+{ #category : #resources }
+AWSXmlObject class >> xmlParser [
+
+	^ XMLDOMParser
+]
