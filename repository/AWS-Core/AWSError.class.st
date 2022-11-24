@@ -85,6 +85,16 @@ AWSError >> data: aDictionary [
 	self messageText: (aDictionary at: 'message' ifAbsent: [ nil ])
 ]
 
+{ #category : #printing }
+AWSError >> printOn: aStream [
+
+	super printOn: aStream.
+
+	aStream
+		nextPutAll: '-data: ';
+		nextPutAll: data asJsonString
+]
+
 { #category : #accessing }
 AWSError >> type [
 	^ data ifNotNil: [ data at: 'Type' ifAbsent: [ nil ] ]

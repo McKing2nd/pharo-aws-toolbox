@@ -16,12 +16,15 @@ AWSEnvironment class >> defaultCredentialsIfAbsent: aBlock [
 
 	"Try to get the accessKeyId ans secretKey from the default Credentials Providers in the standard AWS manner
 	See: https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/credentials.html"
-	
-	^ self getCredentialsFromEnvironment
-		ifNil: [ self
-				getCredentialsFromProfile: 'default'
-				ifAbsent:
-					[ self getCredentialsFrom: #AWSEC2CredentialsProvider ifAbsent: aBlock ] ]
+
+	^ self getCredentialsFromEnvironment ifNil: [ 
+		  self getCredentialsFromProfile: 'default' ifAbsent: [ 
+			  self
+				  getCredentialsFrom: #AWSSTSProfileCredentialsServiceLoader
+				  ifAbsent: [ 
+					  self
+						  getCredentialsFrom: #AWSEC2CredentialsProvider
+						  ifAbsent: aBlock ] ] ]
 ]
 
 { #category : #accessing }

@@ -31,7 +31,7 @@ AWSSTSProfileCredentialsServiceLoader >> getCredentials [
 	
 	response := service assumeRole: request.
 	
-	^ AWSCredentials fromXmlString: response.
+	^ response result credentials
 	
 	
 	

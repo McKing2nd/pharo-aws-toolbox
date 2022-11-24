@@ -5,6 +5,12 @@ Class {
 }
 
 { #category : #api }
+AWSWebIdentityTokenCredentialsProvider class >> defaultSessionName [ 
+
+	^'aws-sdk-smalltalk-', DateAndTime now asSeconds asString
+]
+
+{ #category : #api }
 AWSWebIdentityTokenCredentialsProvider class >> getCredentials [
 
 	| env role session webIdentity |
@@ -25,8 +31,7 @@ AWSWebIdentityTokenCredentialsProvider class >> getCredentialsWithRole: role ses
 
 	| roleInfo provider |
 	
-	(role isEmptyOrNil or: [ 
-		 session isEmptyOrNil or: [ webIdentity isEmptyOrNil ] ]) ifTrue: [ 
+	(role isEmptyOrNil or: [  webIdentity isEmptyOrNil ]) ifTrue: [ 
 		^ nil ].
 
 	roleInfo := AWSRoleInfo new
