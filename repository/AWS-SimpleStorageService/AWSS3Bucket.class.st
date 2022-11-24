@@ -24,6 +24,27 @@ AWSS3Bucket class >> newWithCredentials: aCredentials region: aRegion endpoint: 
 	^ self basicNew initWithCredentials: aCredentials region: aRegion endpoint: anEndpoint
 ]
 
+{ #category : #api }
+AWSS3Bucket >> copyObject: aSourceKey from: aSourceBucket [
+
+	^self copyObject: aSourceKey from: aSourceBucket toObject: aSourceKey
+]
+
+{ #category : #api }
+AWSS3Bucket >> copyObject: aSourceKey from: aSourceBucket toObject: aDestinationKey [
+
+	| url httpRequest response |
+	
+	url := self endpoint asZnUrl / aDestinationKey.
+	httpRequest := ZnRequest put: url.
+	
+	httpRequest headers at: AWSHeaders x_amz_copy_source put: aSourceBucket , '/', aSourceKey. 
+	
+	response := self executeRequest: httpRequest.
+	
+	^AWSS3CopyObjectResult fromXmlString: response contents
+]
+
 { #category : #operations }
 AWSS3Bucket >> delete: aKey [
 
