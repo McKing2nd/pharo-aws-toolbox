@@ -1,34 +1,36 @@
 Class {
-	#name : #AWSCreateLogStreamRequest,
-	#superclass : #AWSLogsRequest,
+	#name : 'AWSCreateLogStreamRequest',
+	#superclass : 'AWSLogsRequest',
 	#instVars : [
 		'logGroupName',
 		'logStreamName'
 	],
-	#category : #'AWS-CloudWatch-Logs-Requests'
+	#category : 'AWS-CloudWatch-Logs-Requests',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Requests'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogStreamRequest >> logGroupName [
 	^ logGroupName
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogStreamRequest >> logGroupName: anObject [
 	logGroupName := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogStreamRequest >> logStreamName [
 	^ logStreamName
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogStreamRequest >> logStreamName: anObject [
 	logStreamName := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogStreamRequest >> operationName [
 
 	^ 'CreateLogStream'

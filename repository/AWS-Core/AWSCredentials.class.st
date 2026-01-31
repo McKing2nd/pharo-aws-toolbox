@@ -2,8 +2,8 @@
 I am an immutable data object for storing AWS credentials.
 "
 Class {
-	#name : #AWSCredentials,
-	#superclass : #Object,
+	#name : 'AWSCredentials',
+	#superclass : 'Object',
 	#instVars : [
 		'accessKeyId',
 		'secretKey',
@@ -11,41 +11,43 @@ Class {
 		'expirationTime',
 		'provider'
 	],
-	#category : #'AWS-Core-Auth'
+	#category : 'AWS-Core-Auth',
+	#package : 'AWS-Core',
+	#tag : 'Auth'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSCredentials class >> accessKeyId: aKeyId secretKey: aSecretKey [
 
 	^ self new setAccessKeyId: aKeyId trimmed secretKey: aSecretKey trimmed
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSCredentials class >> accessKeyId: aKeyId secretKey: aSecretKey sessionToken: aToken [
 
 	^ self new setAccessKeyId: aKeyId trimmed secretKey: aSecretKey trimmed sessionToken: aToken
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials class >> default [
 	"self default"
 
 	^ AWSEnvironment defaultCredentials
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSCredentials class >> fromJsonStream: aStream [
 
 	^ (NeoJSONReader on: aStream) nextAs: self
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSCredentials class >> fromJsonString: aString [
 
 	^ self fromJsonStream: aString readStream
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials class >> neoJsonMapping: mapper [
 	mapper
 		for: self
@@ -63,7 +65,7 @@ AWSCredentials class >> neoJsonMapping: mapper [
 			mapping encoder: [ :dateAndTime | dateAndTime printString ] ]
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 AWSCredentials >> = other [
 
 	self == other
@@ -74,54 +76,54 @@ AWSCredentials >> = other [
 			secretKey = other secretKey and: [ sessionToken = other sessionToken ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials >> accessKeyId [
 	^ accessKeyId
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials >> expirationTime [
 
 	^expirationTime
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 AWSCredentials >> hash [
 
 	^ accessKeyId hash bitXor: secretKey hash
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 AWSCredentials >> isExpired [
 	^ self expirationTime notNil
 		and: [ self expirationTime < DateAndTime now ]
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 AWSCredentials >> printOn: stream [
 	super printOn: stream.
 	stream nextPut: $(; print: self accessKeyId; nextPut: $)	
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials >> provider [
 	^provider
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials >> provider: anAWSCredentialsProvider [
 
 	provider:= anAWSCredentialsProvider 
 ]
 
-{ #category : #actions }
+{ #category : 'actions' }
 AWSCredentials >> refresh [
 	self provider	
 		ifNotNil: [:prov | self refreshWith: prov getCredentials ]
 		ifNil: [ ^ self error: 'Not possible to refresh AWS Credentials.' ]
 ]
 
-{ #category : #actions }
+{ #category : 'actions' }
 AWSCredentials >> refreshWith: awsCredentials [
 	self
 		setAccessKeyId: awsCredentials accessKeyId
@@ -130,31 +132,31 @@ AWSCredentials >> refreshWith: awsCredentials [
 		expirationTime: awsCredentials expirationTime
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials >> secretKey [
 	^ secretKey
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCredentials >> sessionToken [
 	^ sessionToken
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSCredentials >> setAccessKeyId: aKeyId secretKey: aSecretKey [
 
 	accessKeyId := aKeyId.
 	secretKey := aSecretKey
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSCredentials >> setAccessKeyId: aKeyId secretKey: aSecretKey sessionToken: aToken [
 
 	self setAccessKeyId: aKeyId secretKey: aSecretKey.
 	sessionToken := aToken
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSCredentials >> setAccessKeyId: aKeyId secretKey: aSecretKey sessionToken: aToken expirationTime: aDateTime [
 
 	self setAccessKeyId: aKeyId secretKey: aSecretKey sessionToken: aToken.

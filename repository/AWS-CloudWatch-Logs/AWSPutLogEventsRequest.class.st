@@ -1,75 +1,77 @@
 Class {
-	#name : #AWSPutLogEventsRequest,
-	#superclass : #AWSLogsRequest,
+	#name : 'AWSPutLogEventsRequest',
+	#superclass : 'AWSLogsRequest',
 	#instVars : [
 		'logGroupName',
 		'logStreamName',
 		'logEvents',
 		'sequenceToken'
 	],
-	#category : #'AWS-CloudWatch-Logs-Requests'
+	#category : 'AWS-CloudWatch-Logs-Requests',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Requests'
 }
 
-{ #category : #adding }
+{ #category : 'adding' }
 AWSPutLogEventsRequest >> addLogEvent: aLogEvent [
 
 	^ self logEvents add: aLogEvent
 ]
 
-{ #category : #adding }
+{ #category : 'adding' }
 AWSPutLogEventsRequest >> addLogMessage: aString [
 
 	^ self addLogEvent: (AWSInputLogEvent message: aString)
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> logEvents [
 	^ logEvents ifNil: [ logEvents  := OrderedCollection new ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> logEvents: anObject [
 	logEvents := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> logGroupName [
 	^ logGroupName
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> logGroupName: anObject [
 	logGroupName := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> logStreamName [
 	^ logStreamName
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> logStreamName: anObject [
 	logStreamName := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> operationName [
 
 	^ 'PutLogEvents'
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> resultClass [ 
 
 	^ AWSPutLogEventsResult
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> sequenceToken [
 	^ sequenceToken
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSPutLogEventsRequest >> sequenceToken: anObject [
 	sequenceToken := anObject
 ]

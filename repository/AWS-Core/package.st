@@ -1,1 +1,1 @@
-Package { #name : #'AWS-Core' }
+Package { #name : 'AWS-Core' }

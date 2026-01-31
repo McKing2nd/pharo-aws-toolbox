@@ -1,13 +1,15 @@
 Class {
-	#name : #AWSError,
-	#superclass : #Error,
+	#name : 'AWSError',
+	#superclass : 'Error',
 	#instVars : [
 		'data'
 	],
-	#category : #'AWS-Core-Exceptions'
+	#category : 'AWS-Core-Exceptions',
+	#package : 'AWS-Core',
+	#tag : 'Exceptions'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSError class >> data: aDictionary [
 
 	^ (self subclassForErrorType: (aDictionary at: '__type')) new
@@ -15,7 +17,7 @@ AWSError class >> data: aDictionary [
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSError class >> subclassForErrorType: aString [
 
 	| symbol errorClass |
@@ -31,7 +33,7 @@ AWSError class >> subclassForErrorType: aString [
 		
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSError class >> xmlData: rootElement [
 
 	rootElement name = 'Error'
@@ -42,7 +44,7 @@ AWSError class >> xmlData: rootElement [
 	^ self data: (Array with: 'Error' -> rootElement asString) asDictionary
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSError class >> xmlErrorData: rootElement [
 
 	| data msg |
@@ -59,7 +61,7 @@ AWSError class >> xmlErrorData: rootElement [
 			signal: msg
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSError class >> xmlErrorResponseData: rootElement [
 
 	self assert: rootElement name = 'ErrorResponse'.
@@ -68,24 +70,24 @@ AWSError class >> xmlErrorResponseData: rootElement [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSError >> code [
 	^ data ifNotNil: [ data at: 'Code' ifAbsent: [ nil ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSError >> data [
 	^ data
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSError >> data: aDictionary [
 
 	data := aDictionary.
 	self messageText: (aDictionary at: 'message' ifAbsent: [ nil ])
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSError >> type [
 	^ data ifNotNil: [ data at: 'Type' ifAbsent: [ nil ] ]
 ]

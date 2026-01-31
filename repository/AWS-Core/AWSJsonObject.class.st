@@ -1,23 +1,24 @@
 Class {
-	#name : #AWSJsonObject,
-	#superclass : #Object,
-	#category : #'AWS-Core'
+	#name : 'AWSJsonObject',
+	#superclass : 'Object',
+	#category : 'AWS-Core',
+	#package : 'AWS-Core'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSJsonObject class >> fromJsonStream: aStream [
 
 	^ (NeoJSONReader on: aStream) nextAs: self
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSJsonObject class >> fromJsonString: aString [
 
 	^ self fromJsonStream: aString readStream
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSJsonObject class >> neoJsonMapping: mapper [
 	"By default, just map all of the receivers instance variables."
 
@@ -25,7 +26,7 @@ AWSJsonObject class >> neoJsonMapping: mapper [
 		mapping mapInstVars ]
 ]
 
-{ #category : #converting }
+{ #category : 'converting' }
 AWSJsonObject >> asJsonString [
 
 	^ NeoJSONWriter toString: self

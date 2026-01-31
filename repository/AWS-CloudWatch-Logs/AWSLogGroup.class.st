@@ -1,6 +1,6 @@
 Class {
-	#name : #AWSLogGroup,
-	#superclass : #AWSJsonObject,
+	#name : 'AWSLogGroup',
+	#superclass : 'AWSJsonObject',
 	#instVars : [
 		'arn',
 		'creationTime',
@@ -10,35 +10,37 @@ Class {
 		'retentionInDays',
 		'storedBytes'
 	],
-	#category : #'AWS-CloudWatch-Logs-DataTypes'
+	#category : 'AWS-CloudWatch-Logs-DataTypes',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'DataTypes'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogGroup >> arn [
 	^ arn
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogGroup >> creationTime [
 	^ creationTime
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogGroup >> kmsKeyId [
 	^ kmsKeyId
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogGroup >> logGroupName [
 	^ logGroupName
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogGroup >> metricFilterCount [
 	^ metricFilterCount
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSLogGroup >> neoReadFrom: jsonReader [
 
 	^ self new
@@ -46,12 +48,12 @@ AWSLogGroup >> neoReadFrom: jsonReader [
 		yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogGroup >> retentionInDays [
 	^ retentionInDays
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogGroup >> storedBytes [
 	^ storedBytes
 ]

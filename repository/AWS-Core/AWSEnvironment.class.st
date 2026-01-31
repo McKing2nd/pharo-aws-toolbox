@@ -1,17 +1,18 @@
 Class {
-	#name : #AWSEnvironment,
-	#superclass : #Object,
-	#category : #'AWS-Core'
+	#name : 'AWSEnvironment',
+	#superclass : 'Object',
+	#category : 'AWS-Core',
+	#package : 'AWS-Core'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSEnvironment class >> defaultCredentials [
 	"self defaultCredentials"
 
 	^ self defaultCredentialsIfAbsent: [ nil ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSEnvironment class >> defaultCredentialsIfAbsent: aBlock [
 
 	"Try to get the accessKeyId ans secretKey from the default Credentials Providers in the standard AWS manner
@@ -24,7 +25,7 @@ AWSEnvironment class >> defaultCredentialsIfAbsent: aBlock [
 					[ self getCredentialsFrom: #AWSEC2CredentialsProvider ifAbsent: aBlock ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSEnvironment class >> defaultRegionName [
 	"self defaultRegionName"
 
@@ -33,21 +34,21 @@ AWSEnvironment class >> defaultRegionName [
 				ifAbsent: [ self error: 'No default AWS region present' ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSEnvironment class >> getCredentialsFrom: aClassSymbol ifAbsent: aBlock [
 	^ (self isProviderLoaded: aClassSymbol)
 		ifTrue: [ (self environment at: aClassSymbol) getCredentialsIfAbsent: [ aBlock value ] ]
 		ifFalse: [ aBlock value ]
 ]
 
-{ #category : #utilities }
+{ #category : 'utilities' }
 AWSEnvironment class >> getCredentialsFromEnvironment [
 	^ self
 		getCredentialsFrom: #AWSEnvironmentCredentialsProvider
 		ifAbsent: [ nil ]
 ]
 
-{ #category : #utilities }
+{ #category : 'utilities' }
 AWSEnvironment class >> getCredentialsFromProfile: profileName ifAbsent: aBlock [
 	"Try to get the accessKeyId ans secretKey from the specified profile
 	 in the standard AWS config file '~/.aws/credentials'"
@@ -83,7 +84,7 @@ AWSEnvironment class >> getCredentialsFromProfile: profileName ifAbsent: aBlock 
 	^ AWSCredentials accessKeyId: accessKeyId secretKey: secretKey sessionToken: sessionToken
 ]
 
-{ #category : #utilities }
+{ #category : 'utilities' }
 AWSEnvironment class >> getRegionNameFromEnvironment [
 	"Try to get AWS Region from a OS environment variable. Answer nil if the
 	variable is not defined."
@@ -91,7 +92,7 @@ AWSEnvironment class >> getRegionNameFromEnvironment [
 	^ OSEnvironment current at: 'AWS_DEFAULT_REGION' ifAbsent: [ nil ]
 ]
 
-{ #category : #utilities }
+{ #category : 'utilities' }
 AWSEnvironment class >> getRegionNameFromProfile: profileName ifAbsent: aBlock [
 	"self getRegionNameFromProfile: 'default' ifAbsent: [ nil ]"
 	
@@ -112,14 +113,14 @@ AWSEnvironment class >> getRegionNameFromProfile: profileName ifAbsent: aBlock [
 	^ regionName trimmed
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSEnvironment class >> hasDefaultCredentials [
 
 	^[ self defaultCredentials notNil ]
 		on: Error do: [ :ex | ex return: false ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSEnvironment class >> isProviderLoaded: aSymbol [
 	^ Smalltalk globals includesKey: aSymbol
 ]

@@ -1,20 +1,22 @@
 Class {
-	#name : #AWSInputLogEvent,
-	#superclass : #AWSJsonObject,
+	#name : 'AWSInputLogEvent',
+	#superclass : 'AWSJsonObject',
 	#instVars : [
 		'message',
 		'timestamp'
 	],
-	#category : #'AWS-CloudWatch-Logs-DataTypes'
+	#category : 'AWS-CloudWatch-Logs-DataTypes',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'DataTypes'
 }
 
-{ #category : #'instance-creation' }
+{ #category : 'instance-creation' }
 AWSInputLogEvent class >> message: aString [
 
 	^ self message: aString timestamp: AWSUtils awsTimestamp
 ]
 
-{ #category : #'instance-creation' }
+{ #category : 'instance-creation' }
 AWSInputLogEvent class >> message: aString timestamp: anInteger [
 
 	^ self new
@@ -23,23 +25,23 @@ AWSInputLogEvent class >> message: aString timestamp: anInteger [
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSInputLogEvent >> message [
 	^ message
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSInputLogEvent >> message: anObject [
 	message := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSInputLogEvent >> timestamp [
 	"The time the event occurred, expressed as the number of milliseconds after Jan 1, 1970 00:00:00 UTC."
 	^ timestamp
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSInputLogEvent >> timestamp: anInteger [
 	"The time the event occurred, expressed as the number of milliseconds after Jan 1, 1970 00:00:00 UTC."
 	timestamp := anInteger

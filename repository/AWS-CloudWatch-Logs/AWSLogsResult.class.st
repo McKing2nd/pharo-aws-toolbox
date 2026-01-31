@@ -1,10 +1,12 @@
 Class {
-	#name : #AWSLogsResult,
-	#superclass : #AWSJsonObject,
-	#category : #'AWS-CloudWatch-Logs-Results'
+	#name : 'AWSLogsResult',
+	#superclass : 'AWSJsonObject',
+	#category : 'AWS-CloudWatch-Logs-Results',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Results'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSLogsResult class >> fromHttpResponse: httpResponse [
 
 	self assert: httpResponse isSuccess.
@@ -14,7 +16,7 @@ AWSLogsResult class >> fromHttpResponse: httpResponse [
 			yourself
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSLogsResult >> setHeaders: responseHeaders [
 	"Optionally get some information from the headers of the http response."
 ]

@@ -1,10 +1,12 @@
 Class {
-	#name : #AWSEnvironmentCredentialsProvider,
-	#superclass : #AWSCredentialsProvider,
-	#category : #'AWS-Core-Auth'
+	#name : 'AWSEnvironmentCredentialsProvider',
+	#superclass : 'AWSCredentialsProvider',
+	#category : 'AWS-Core-Auth',
+	#package : 'AWS-Core',
+	#tag : 'Auth'
 }
 
-{ #category : #api }
+{ #category : 'api' }
 AWSEnvironmentCredentialsProvider class >> getCredentials [
 	"Try to get AWS Credentials from OS environment variables. Answer nil if these
 	variables are not defined."

@@ -1,14 +1,16 @@
 Class {
-	#name : #AWSDescribeLogGroupsResult,
-	#superclass : #AWSLogsResult,
+	#name : 'AWSDescribeLogGroupsResult',
+	#superclass : 'AWSLogsResult',
 	#instVars : [
 		'logGroups',
 		'nextToken'
 	],
-	#category : #'AWS-CloudWatch-Logs-Results'
+	#category : 'AWS-CloudWatch-Logs-Results',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Results'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSDescribeLogGroupsResult class >> neoJsonMapping: mapper [
 
 	mapper for: self do: [ :mapping |
@@ -19,12 +21,12 @@ AWSDescribeLogGroupsResult class >> neoJsonMapping: mapper [
 		mapping listOfElementSchema: AWSLogGroup ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSDescribeLogGroupsResult >> logGroups [
 	^ logGroups
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSDescribeLogGroupsResult >> nextToken [
 	^ nextToken
 ]

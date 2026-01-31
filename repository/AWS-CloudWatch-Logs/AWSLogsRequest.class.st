@@ -1,10 +1,12 @@
 Class {
-	#name : #AWSLogsRequest,
-	#superclass : #AWSJsonObject,
-	#category : #'AWS-CloudWatch-Logs-Requests'
+	#name : 'AWSLogsRequest',
+	#superclass : 'AWSJsonObject',
+	#category : 'AWS-CloudWatch-Logs-Requests',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Requests'
 }
 
-{ #category : #converting }
+{ #category : 'converting' }
 AWSLogsRequest >> asHttpRequest: endpointUrl [
 	"Create a POST request to the AWS CloudWatch Logs service with the receiver as the payload."
 
@@ -24,13 +26,13 @@ AWSLogsRequest >> asHttpRequest: endpointUrl [
 	^ request
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogsRequest >> operationName [
 
 	self subclassResponsibility 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogsRequest >> resultClass [
 	"Answer the class that wraps the result of executing this request.
 	Request subclasses with operations that return a meaningfull result should override this message."

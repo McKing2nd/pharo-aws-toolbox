@@ -4,8 +4,8 @@ Use me to log events to an AWS Logs Stream. The easy way to create me is via AWS
 Use the #addEvent: method to log something. Note that the logged events are NOT send to AWS directly but stored in an instance variable. Use the #flush method to send the events to AWS.
 "
 Class {
-	#name : #AWSLogStream,
-	#superclass : #Object,
+	#name : 'AWSLogStream',
+	#superclass : 'Object',
 	#instVars : [
 		'service',
 		'groupName',
@@ -13,16 +13,18 @@ Class {
 		'sequenceToken',
 		'events'
 	],
-	#category : #'AWS-CloudWatch-Logs-Core'
+	#category : 'AWS-CloudWatch-Logs-Core',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Core'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : 'as yet unclassified' }
 AWSLogStream class >> service: awsLogsService stream: streamName group: groupName [
 
 	^ self new initWithService: awsLogsService stream: streamName group: groupName
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 AWSLogStream >> addEvent: anInputLogEvent [
 	"Add the events to the receivers events collection. Use the flush operation to send these events
 	to the CloudWatch Logs service."
@@ -30,7 +32,7 @@ AWSLogStream >> addEvent: anInputLogEvent [
 	^ events add: anInputLogEvent
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 AWSLogStream >> addEventMessage: aString [
 	"Add the events to the receivers events collection. Use the flush operation to send these events
 	to the CloudWatch Logs service."
@@ -38,7 +40,7 @@ AWSLogStream >> addEventMessage: aString [
 	^ self addEvent: (AWSInputLogEvent message: aString)
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 AWSLogStream >> flush [
 	"Send all the events to the CloudWatch Logs service using the PutLogEvents action."
 
@@ -65,12 +67,12 @@ AWSLogStream >> flush [
 	events removeAll
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogStream >> groupName [
 	^ groupName
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSLogStream >> initWithService: awsLogsService stream: aStreamName group: aGroupName [
 
 	service := awsLogsService.
@@ -80,7 +82,7 @@ AWSLogStream >> initWithService: awsLogsService stream: aStreamName group: aGrou
 	self makeReady
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSLogStream >> makeReady [
 
 	"Make sure the LogGroup exists."
@@ -96,12 +98,12 @@ AWSLogStream >> makeReady [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogStream >> sequenceToken [
 	^ sequenceToken
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSLogStream >> streamName [
 	^ streamName
 ]

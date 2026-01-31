@@ -1,6 +1,6 @@
 Class {
-	#name : #AWSSignerV4RequestParameters,
-	#superclass : #Object,
+	#name : 'AWSSignerV4RequestParameters',
+	#superclass : 'Object',
 	#instVars : [
 		'regionName',
 		'serviceName',
@@ -9,10 +9,12 @@ Class {
 		'formattedSigningDate',
 		'signingAlgorithm'
 	],
-	#category : #'AWS-Core-Auth'
+	#category : 'AWS-Core-Auth',
+	#package : 'AWS-Core',
+	#tag : 'Auth'
 }
 
-{ #category : #utilities }
+{ #category : 'utilities' }
 AWSSignerV4RequestParameters class >> getRegionNameFromHost: aString [
 
 	(aString endsWith: '.amazonaws.com')
@@ -30,7 +32,7 @@ AWSSignerV4RequestParameters class >> getRegionNameFromHost: aString [
 	"self getRegionNameFromHost: 'logs.eu-west-1.amazonaws.com'"	
 ]
 
-{ #category : #utilities }
+{ #category : 'utilities' }
 AWSSignerV4RequestParameters class >> getServiceNameFromHost: aString [
 
 	| index |
@@ -43,18 +45,18 @@ AWSSignerV4RequestParameters class >> getServiceNameFromHost: aString [
 	"self getServiceNameFromHost: 'logs.eu-west-1.amazonaws.com'"	
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSSignerV4RequestParameters >> formattedSigningDate [
 	^ formattedSigningDate
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSSignerV4RequestParameters >> formattedSigningDateTime [
 
 	^ formattedSigningDateTime
 ]
 
-{ #category : #internal }
+{ #category : 'internal' }
 AWSSignerV4RequestParameters >> generateScope [
 
 	^ String streamContents: [ :s |
@@ -65,7 +67,7 @@ AWSSignerV4RequestParameters >> generateScope [
 			nextPutAll: 'aws4_request' ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSSignerV4RequestParameters >> initWithDatTime: aDateTime request: aRequest [
 
 	self initWithDatTime: aDateTime 
@@ -73,7 +75,7 @@ AWSSignerV4RequestParameters >> initWithDatTime: aDateTime request: aRequest [
 			region: (self class getRegionNameFromHost: aRequest url host) 
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSSignerV4RequestParameters >> initWithDatTime: aDateTime service: aServiceName region: aRegionName [
 
 	self setSigningDateTime: aDateTime.
@@ -83,29 +85,29 @@ AWSSignerV4RequestParameters >> initWithDatTime: aDateTime service: aServiceName
 
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSSignerV4RequestParameters >> initWithRequest: aRequest [
 
 	self initWithDatTime: DateAndTime now asUTC request: aRequest
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSSignerV4RequestParameters >> regionName [
 	^ regionName
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSSignerV4RequestParameters >> scope [
 
 	^ self generateScope
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSSignerV4RequestParameters >> serviceName [
 	^ serviceName
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSSignerV4RequestParameters >> setSigningDateTime: aDateTime [
 
 	signingDateTime := aDateTime.
@@ -119,12 +121,12 @@ AWSSignerV4RequestParameters >> setSigningDateTime: aDateTime [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSSignerV4RequestParameters >> signingAlgorithm [
 	^ signingAlgorithm
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSSignerV4RequestParameters >> signingDateTime [
 
 	^ signingDateTime ifNil: [ 

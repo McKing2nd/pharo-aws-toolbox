@@ -1,1 +1,1 @@
-Package { #name : #'AWS-CloudWatch-Logs' }
+Package { #name : 'AWS-CloudWatch-Logs' }

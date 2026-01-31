@@ -1,23 +1,25 @@
 Class {
-	#name : #AWSCreateLogGroupRequest,
-	#superclass : #AWSLogsRequest,
+	#name : 'AWSCreateLogGroupRequest',
+	#superclass : 'AWSLogsRequest',
 	#instVars : [
 		'logGroupName'
 	],
-	#category : #'AWS-CloudWatch-Logs-Requests'
+	#category : 'AWS-CloudWatch-Logs-Requests',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Requests'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogGroupRequest >> logGroupName [
 	^ logGroupName
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogGroupRequest >> logGroupName: anObject [
 	logGroupName := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSCreateLogGroupRequest >> operationName [
 
 	^ 'CreateLogGroup'

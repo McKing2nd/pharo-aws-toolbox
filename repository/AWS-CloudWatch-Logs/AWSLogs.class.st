@@ -10,12 +10,14 @@ To execute a service a request object for the specific service must be created a
 
 "
 Class {
-	#name : #AWSLogs,
-	#superclass : #AWSService,
-	#category : #'AWS-CloudWatch-Logs-Core'
+	#name : 'AWSLogs',
+	#superclass : 'AWSService',
+	#category : 'AWS-CloudWatch-Logs-Core',
+	#package : 'AWS-CloudWatch-Logs',
+	#tag : 'Core'
 }
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSLogs >> createHttpClient [ 
 
 	^ super createHttpClient 
@@ -23,7 +25,7 @@ AWSLogs >> createHttpClient [
 			yourself
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 AWSLogs >> execute: awsLogsRequest [
 
 	| httpRequest response |
@@ -38,7 +40,7 @@ AWSLogs >> execute: awsLogsRequest [
 	^ awsLogsRequest resultClass fromHttpResponse: response
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 AWSLogs >> executeHttpRequest: httpRequest [
 
 	^ self httpClient 
@@ -47,13 +49,13 @@ AWSLogs >> executeHttpRequest: httpRequest [
 			response
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 AWSLogs >> getStream: streamName group: groupName [
 
 	^ AWSLogStream service: self stream: streamName group: groupName
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSLogs >> initWithCredentials: aCredentials region: aRegion [
 
 	super initWithCredentials: aCredentials region: aRegion.

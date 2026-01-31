@@ -2,36 +2,37 @@
 I am an abstract class with functionality to access AWS services. Use one of my subclasses to access a specific AWS service.
 "
 Class {
-	#name : #AWSService,
-	#superclass : #Object,
+	#name : 'AWSService',
+	#superclass : 'Object',
 	#instVars : [
 		'httpClient',
 		'awsCredentials',
 		'endpoint',
 		'region'
 	],
-	#category : #'AWS-Core'
+	#category : 'AWS-Core',
+	#package : 'AWS-Core'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSService class >> new [
 
 	^ self newWithCredentials: AWSEnvironment defaultCredentials  
 			region: AWSEnvironment defaultRegionName
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 AWSService class >> newWithCredentials: aCredentials region: aRegion [
 
 	^ self basicNew initWithCredentials: aCredentials region: aRegion
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSService >> awsCredentials [
 	^ awsCredentials
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSService >> createHttpClient [
 
 	^ ZnClient new
@@ -42,19 +43,19 @@ AWSService >> createHttpClient [
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSService >> endpoint [
 	^ endpoint
 ]
 
-{ #category : #internal }
+{ #category : 'internal' }
 AWSService >> handleErrorResponse: httpResponse [
 
 	| data |
 	
 	data := httpResponse contents.
-	data notNil
-		ifTrue: [ 
+	data ifNotNil:
+		 [ 
 			data := NeoJSONReader fromString: data.
 			(AWSError data: data) signal ].
 		
@@ -67,32 +68,32 @@ AWSService >> handleErrorResponse: httpResponse [
 	AWSError signal: httpResponse code asString, ' - Unknown error'
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSService >> httpClient [
 
 	^ httpClient ifNil: [ httpClient := self createHttpClient ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AWSService >> initWithCredentials: aCredentials region: aRegion [
 
 	awsCredentials := aCredentials.
 	region := aRegion.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AWSService >> region [
 	^ region
 ]
 
-{ #category : #internal }
+{ #category : 'internal' }
 AWSService >> signRequest: httpRequest [
 
 	awsCredentials isExpired
 		ifTrue: [ awsCredentials := awsCredentials refresh ].
 
-	awsCredentials sessionToken notNil
-		ifTrue: [ httpRequest headers at: AWSHeaders x_amz_security_token put: awsCredentials sessionToken ].
+	awsCredentials sessionToken ifNotNil:
+		[ httpRequest headers at: AWSHeaders x_amz_security_token put: awsCredentials sessionToken ].
 		
 	AWSSignerV4 new sign: httpRequest using: awsCredentials
 ]
